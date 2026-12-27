@@ -97,6 +97,10 @@
 #define ARRAYSIZE(a) (sizeof (a) / sizeof *(a))
 #endif
 
+#if defined(__linux__) && defined(__KERNEL__)
+#include <linux/kernel.h> /* may define MIN and MAX */
+#endif
+
 #ifndef MIN
 #define MIN(_a, _b)   (((_a) < (_b)) ? (_a) : (_b))
 #endif
